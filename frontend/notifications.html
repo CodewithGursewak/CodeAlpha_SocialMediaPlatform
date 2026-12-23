@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Notifications &bull; Lumigram</title>
+  <link rel="icon" type="image/png" href="images/logo.png" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/notifications.css" />
+  <link rel="stylesheet" href="css/post.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <div id="app-shell"></div>
+
+    <main class="main-content">
+      <div class="notifications-container">
+        <header class="notifications-header">
+          <h1>Notifications</h1>
+          <button type="button" class="btn btn-ghost btn-sm" id="mark-all-read-btn">Mark all as read</button>
+        </header>
+
+        <div class="notifications-section-label">Recent Activity</div>
+        <section class="notifications-list" id="notifications-list" aria-label="Notifications List"></section>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/main.js"></script>
+  <script src="js/follow.js"></script>
+  <script src="js/likes.js"></script>
+  <script src="js/comments.js"></script>
+  <script src="js/posts.js"></script>
+  <script src="js/search.js"></script>
+  <script src="js/notifications.js"></script>
+</body>
+</html>

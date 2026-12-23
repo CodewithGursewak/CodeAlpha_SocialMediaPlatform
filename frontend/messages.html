@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Messages &bull; Lumigram</title>
+  <link rel="icon" type="image/png" href="images/logo.png" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/messages.css" />
+  <link rel="stylesheet" href="css/post.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <div id="app-shell"></div>
+
+    <main class="main-content">
+      <section class="messages-shell" id="messages-shell" aria-label="Direct Messages">
+        <aside class="conversations-pane">
+          <div class="conversations-header">
+            <h1>Messages</h1>
+            <span class="text-xs text-muted">Direct</span>
+          </div>
+          <div class="conversations-search">
+            <input type="search" id="conversations-search-input" placeholder="Search conversations..." autocomplete="off" />
+          </div>
+          <div class="conversations-list" id="conversations-list"></div>
+        </aside>
+
+        <div class="chat-pane">
+          <header class="chat-header" id="chat-header"></header>
+          <div class="chat-messages" id="chat-messages"></div>
+          <form class="chat-input-bar" id="chat-form">
+            <div class="chat-input-pill">
+              <input type="text" id="chat-input" placeholder="Message..." autocomplete="off" />
+              <button type="submit" class="btn btn-primary btn-sm" style="border-radius:var(--radius-full);">Send</button>
+            </div>
+          </form>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/main.js"></script>
+  <script src="js/follow.js"></script>
+  <script src="js/posts.js"></script>
+  <script src="js/search.js"></script>
+  <script src="js/messages.js"></script>
+</body>
+</html>

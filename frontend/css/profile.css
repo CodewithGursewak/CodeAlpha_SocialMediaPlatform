@@ -1,0 +1,253 @@
+/* ==========================================================================
+   Lumigram — Profile & Edit Profile Pages
+   ========================================================================== */
+
+.profile-container {
+  max-width: 935px;
+  margin: 0 auto;
+  padding: 36px 20px 64px;
+}
+
+.profile-header {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 36px;
+  align-items: center;
+  padding-bottom: 40px;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.profile-avatar-col {
+  display: flex;
+  justify-content: center;
+}
+
+.profile-avatar-ring {
+  padding: 4px;
+  border-radius: var(--radius-full);
+  background: var(--brand-gradient);
+}
+
+.profile-avatar-ring img {
+  width: 150px;
+  height: 150px;
+  border-radius: var(--radius-full);
+  border: 4px solid var(--bg-primary);
+  object-fit: cover;
+}
+
+.profile-info-col {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.profile-title-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.profile-username {
+  font-size: 1.375rem;
+  font-weight: 600;
+}
+
+.profile-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.profile-stats {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+  font-size: 1rem;
+}
+
+.profile-stat-btn {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  font-size: 1rem;
+}
+
+.profile-stat-btn strong {
+  font-weight: 700;
+}
+
+.profile-bio-block {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.9375rem;
+}
+
+.profile-fullname {
+  font-weight: 600;
+}
+
+.profile-bio-text {
+  white-space: pre-line;
+  color: var(--text-primary);
+}
+
+.profile-website {
+  color: #00376b;
+  font-weight: 600;
+  font-size: 0.875rem;
+}
+
+.profile-website:hover {
+  text-decoration: underline;
+}
+
+/* Profile Tabs */
+.profile-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 48px;
+  margin-bottom: 20px;
+}
+
+.profile-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 14px 4px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  border-top: 2px solid transparent;
+  margin-top: -1px;
+  transition: color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.profile-tab.active {
+  color: var(--text-primary);
+  border-top-color: var(--text-primary);
+}
+
+/* Three-Column Posts Grid */
+.profile-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+}
+
+.profile-grid-item {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  background-color: var(--bg-tertiary);
+  cursor: pointer;
+}
+
+.profile-grid-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--transition-base);
+}
+
+.profile-grid-item:hover img {
+  transform: scale(1.04);
+}
+
+.grid-overlay {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.42);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  font-weight: 700;
+  font-size: 1rem;
+  opacity: 0;
+  transition: opacity var(--transition-fast);
+}
+
+.profile-grid-item:hover .grid-overlay {
+  opacity: 1;
+}
+
+.grid-stat {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.grid-stat svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+/* Edit Profile & Settings Shared Card */
+.settings-container {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 36px 20px 64px;
+}
+
+.settings-card {
+  background-color: var(--bg-primary);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  padding: 28px;
+  margin-bottom: 24px;
+}
+
+.settings-title {
+  font-size: 1.35rem;
+  font-weight: 700;
+  margin-bottom: 22px;
+}
+
+.edit-avatar-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px;
+  background-color: var(--bg-secondary);
+  border-radius: var(--radius-md);
+  margin-bottom: 24px;
+}
+
+.edit-avatar-banner-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.settings-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.settings-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.settings-row-info h4 {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+
+.settings-row-info p {
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+}

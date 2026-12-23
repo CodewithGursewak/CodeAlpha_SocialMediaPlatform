@@ -1,0 +1,399 @@
+/* ==========================================================================
+   Lumigram — Home Feed, Stories & Suggested Users
+   ========================================================================== */
+
+.home-layout {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 28px 20px 64px;
+  display: grid;
+  grid-template-columns: minmax(0, 610px) 300px;
+  gap: 44px;
+  justify-content: center;
+  align-items: start;
+}
+
+.feed-column {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Stories Bar */
+.stories-card {
+  background-color: var(--bg-primary);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  padding: 16px 14px;
+  overflow: hidden;
+}
+
+.stories-list {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-bottom: 2px;
+}
+
+.stories-list::-webkit-scrollbar {
+  display: none;
+}
+
+.story-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  width: 70px;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.story-item .story-ring {
+  transition: transform var(--transition-fast);
+}
+
+.story-item:hover .story-ring {
+  transform: scale(1.05);
+}
+
+.story-item img {
+  width: 58px;
+  height: 58px;
+  object-fit: cover;
+}
+
+.story-username {
+  font-size: 0.75rem;
+  color: var(--text-primary);
+  max-width: 70px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: center;
+}
+
+/* Feed Posts */
+.feed-list {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.post-card {
+  background-color: var(--bg-primary);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  transition: box-shadow var(--transition-base);
+}
+
+.post-card:hover {
+  box-shadow: var(--shadow-xs);
+}
+
+.post-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+}
+
+.post-author {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.post-author-meta {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.post-author-top {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.post-username {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.post-username:hover {
+  text-decoration: underline;
+}
+
+.post-dot {
+  color: var(--text-muted);
+  font-size: 0.75rem;
+}
+
+.post-time {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.post-location {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.post-media {
+  position: relative;
+  width: 100%;
+  background-color: #fafafa;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.post-media img {
+  width: 100%;
+  max-height: 640px;
+  object-fit: cover;
+  display: block;
+}
+
+.post-double-heart {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0);
+  color: #ffffff;
+  filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.35));
+  pointer-events: none;
+  opacity: 0;
+}
+
+.post-double-heart.animate {
+  animation: doubleTapHeart 700ms ease forwards;
+}
+
+@keyframes doubleTapHeart {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.4);
+  }
+  30% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.15);
+  }
+  65% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1.25);
+  }
+}
+
+.post-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px 6px;
+}
+
+.post-actions-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.action-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 6px;
+  border-radius: var(--radius-full);
+  color: var(--text-primary);
+  transition: transform var(--transition-fast), color var(--transition-fast),
+    background-color var(--transition-fast);
+}
+
+.action-btn svg {
+  width: 24px;
+  height: 24px;
+  pointer-events: none;
+  flex-shrink: 0;
+}
+
+.action-btn:hover {
+  background-color: var(--bg-hover);
+}
+
+.action-btn.liked {
+  color: var(--danger);
+}
+
+.action-btn.bookmarked {
+  color: var(--text-primary);
+}
+
+.post-body {
+  padding: 0 14px 12px;
+}
+
+.post-likes {
+  font-size: 0.875rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+  display: block;
+}
+
+.post-caption {
+  font-size: 0.875rem;
+  line-height: 1.45;
+  margin-bottom: 6px;
+}
+
+.post-caption .post-username {
+  margin-right: 6px;
+}
+
+.post-view-comments {
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+  display: inline-block;
+}
+
+.post-view-comments:hover {
+  color: var(--text-secondary);
+}
+
+.post-comments-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 4px;
+}
+
+.post-comment-item {
+  font-size: 0.8125rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.post-comment-form {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-top: 1px solid var(--border-light);
+}
+
+.post-comment-form input {
+  flex: 1;
+  border: none;
+  outline: none;
+  font-size: 0.875rem;
+  background: transparent;
+}
+
+.post-comment-submit {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--accent-blue);
+  opacity: 0.5;
+  transition: opacity var(--transition-fast);
+}
+
+.post-comment-submit.ready {
+  opacity: 1;
+}
+
+/* Right Suggestions Sidebar */
+.suggestions-sidebar {
+  position: sticky;
+  top: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.current-user-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.current-user-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.suggestions-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.875rem;
+}
+
+.suggestions-header span {
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.suggestions-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.suggestion-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.suggestion-user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.suggestion-meta {
+  min-width: 0;
+}
+
+.suggestion-username {
+  font-size: 0.875rem;
+  font-weight: 600;
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.suggestion-reason {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.suggestions-footer {
+  margin-top: 8px;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+}

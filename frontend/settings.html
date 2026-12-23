@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Settings &bull; Lumigram</title>
+  <link rel="icon" type="image/png" href="images/logo.png" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/profile.css" />
+  <link rel="stylesheet" href="css/post.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <div id="app-shell"></div>
+
+    <main class="main-content">
+      <div class="settings-container">
+        <h1 class="settings-title">Settings</h1>
+
+        <section class="settings-card">
+          <h2 style="font-size:1.0625rem;font-weight:700;margin-bottom:16px;">Account Details</h2>
+          <form id="settings-account-form">
+            <div class="form-group">
+              <label class="form-label" for="settings-fullname">Full Name</label>
+              <input type="text" id="settings-fullname" class="form-control" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="settings-email">Email Address</label>
+              <input type="email" id="settings-email" class="form-control" required />
+            </div>
+            <div style="display:flex;justify-content:flex-end;">
+              <button type="submit" class="btn btn-primary btn-sm">Save Account</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="settings-card">
+          <h2 style="font-size:1.0625rem;font-weight:700;margin-bottom:16px;">Change Password</h2>
+          <form id="settings-password-form">
+            <div class="form-group">
+              <label class="form-label" for="current-password">Current Password</label>
+              <div class="input-password-wrap">
+                <input type="password" id="current-password" class="form-control" required />
+                <button type="button" class="password-toggle-btn" data-target="current-password">Show</button>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="new-password">New Password</label>
+              <div class="input-password-wrap">
+                <input type="password" id="new-password" class="form-control" placeholder="At least 6 characters" required />
+                <button type="button" class="password-toggle-btn" data-target="new-password">Show</button>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="confirm-new-password">Confirm New Password</label>
+              <div class="input-password-wrap">
+                <input type="password" id="confirm-new-password" class="form-control" required />
+                <button type="button" class="password-toggle-btn" data-target="confirm-new-password">Show</button>
+              </div>
+            </div>
+            <div style="display:flex;justify-content:flex-end;">
+              <button type="submit" class="btn btn-primary btn-sm">Update Password</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="settings-card">
+          <h2 style="font-size:1.0625rem;font-weight:700;margin-bottom:8px;">Privacy &amp; Preferences</h2>
+          <div class="settings-row">
+            <div class="settings-row-info">
+              <h4>Private Account</h4>
+              <p>Only approved followers can see your photos and stories.</p>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="setting-private" />
+              <span class="switch-slider"></span>
+            </label>
+          </div>
+          <div class="settings-row">
+            <div class="settings-row-info">
+              <h4>Show Activity Status</h4>
+              <p>Allow accounts you follow to see when you're active in Messages.</p>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="setting-activity" />
+              <span class="switch-slider"></span>
+            </label>
+          </div>
+          <div class="settings-row">
+            <div class="settings-row-info">
+              <h4>Email Notifications</h4>
+              <p>Receive weekly highlights and security alerts via email.</p>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="setting-email-notifs" />
+              <span class="switch-slider"></span>
+            </label>
+          </div>
+        </section>
+
+        <section class="settings-card" style="display:flex;align-items:center;justify-content:space-between;">
+          <div>
+            <h2 style="font-size:1.0625rem;font-weight:700;">Session</h2>
+            <p class="text-sm text-muted">Sign out of your Lumigram account on this device.</p>
+          </div>
+          <button type="button" class="btn btn-danger" id="settings-logout-btn">Log Out</button>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/main.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/follow.js"></script>
+  <script src="js/posts.js"></script>
+  <script src="js/search.js"></script>
+  <script src="js/profile.js"></script>
+</body>
+</html>

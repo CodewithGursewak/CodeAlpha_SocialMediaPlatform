@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Explore &bull; Lumigram</title>
+  <link rel="icon" type="image/png" href="images/logo.png" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/explore.css" />
+  <link rel="stylesheet" href="css/post.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <div id="app-shell"></div>
+
+    <main class="main-content">
+      <div class="explore-container">
+        <div class="explore-top-bar">
+          <div class="explore-search-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+            <input type="search" id="explore-search-input" placeholder="Search users by name or @username..." autocomplete="off" />
+          </div>
+
+          <div class="explore-filters" role="group" aria-label="Discover categories">
+            <button type="button" class="filter-pill active" data-explore-filter="all">All</button>
+            <button type="button" class="filter-pill" data-explore-filter="lifestyle">Lifestyle</button>
+            <button type="button" class="filter-pill" data-explore-filter="travel">Travel</button>
+            <button type="button" class="filter-pill" data-explore-filter="design">Design</button>
+            <button type="button" class="filter-pill" data-explore-filter="nature">Nature</button>
+          </div>
+        </div>
+
+        <section class="explore-users-strip hidden" id="explore-users-strip" aria-label="Matching users">
+          <h2 class="text-sm font-semibold">Accounts</h2>
+          <div class="explore-users-list" id="explore-users-list"></div>
+        </section>
+
+        <section class="explore-grid" id="explore-grid" aria-label="Discover posts"></section>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/main.js"></script>
+  <script src="js/follow.js"></script>
+  <script src="js/likes.js"></script>
+  <script src="js/comments.js"></script>
+  <script src="js/posts.js"></script>
+  <script src="js/search.js"></script>
+</body>
+</html>

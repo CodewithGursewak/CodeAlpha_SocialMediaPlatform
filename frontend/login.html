@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login &bull; Lumigram</title>
+  <link rel="icon" type="image/png" href="images/logo.png" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/auth.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body class="auth-page">
+  <main class="auth-main">
+    <div class="auth-container">
+      <!-- Left: Instagram-style Phone Mockup -->
+      <section class="auth-phone-stage" aria-hidden="true">
+        <div class="phone-frame phone-back">
+          <div class="phone-screen">
+            <div class="phone-notch"></div>
+            <div class="phone-app-bar"><span>Lumigram</span></div>
+            <div class="phone-post-preview">
+              <img src="images/posts/post-2.jpg" alt="" class="phone-post-img" />
+            </div>
+          </div>
+        </div>
+
+        <div class="phone-frame phone-front">
+          <div class="phone-screen">
+            <div class="phone-notch"></div>
+            <div class="phone-app-bar">
+              <span>Lumigram</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#262626" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            </div>
+            <div class="phone-stories">
+              <div class="phone-story-dot"><img src="images/posts/avatar-1.jpg" alt="" /></div>
+              <div class="phone-story-dot"><img src="images/posts/avatar-2.jpg" alt="" /></div>
+              <div class="phone-story-dot"><img src="images/posts/avatar-3.jpg" alt="" /></div>
+              <div class="phone-story-dot"><img src="images/posts/avatar-4.jpg" alt="" /></div>
+            </div>
+            <div class="phone-post-preview">
+              <div class="phone-post-head">
+                <img src="images/posts/avatar-3.jpg" alt="" />
+                <span>sofia.lin</span>
+              </div>
+              <img src="images/posts/post-1.jpg" alt="" class="phone-post-img" />
+              <div class="phone-post-footer">
+                <strong>sofia.lin</strong> Slow morning light &amp; oat latte.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right: Classic 350px Instagram Login Card Stack -->
+      <section class="auth-card-stack">
+        <div class="auth-card">
+          <div class="auth-logo-wrap">
+            <img src="images/logo.png" alt="Lumigram logo" />
+            <h1 class="auth-brand-title">Lumigram</h1>
+          </div>
+
+          <div id="login-alert" class="auth-alert" role="alert"></div>
+
+          <form id="login-form" novalidate>
+            <div class="ig-form-group">
+              <input
+                type="text"
+                id="login-identifier"
+                class="ig-input"
+                placeholder="Phone number, username, or email"
+                aria-label="Username or email"
+                autocomplete="username"
+                required
+              />
+              <span class="ig-error-text" id="login-identifier-error"></span>
+            </div>
+
+            <div class="ig-form-group">
+              <div class="input-password-wrap">
+                <input
+                  type="password"
+                  id="login-password"
+                  class="ig-input"
+                  placeholder="Password"
+                  aria-label="Password"
+                  autocomplete="current-password"
+                  required
+                />
+                <button type="button" class="password-toggle-btn" data-target="login-password" aria-label="Show password">
+                  Show
+                </button>
+              </div>
+              <span class="ig-error-text" id="login-password-error"></span>
+            </div>
+
+            <button type="submit" class="ig-submit-btn">Log in</button>
+
+            <div class="auth-options-row">
+              <label class="checkbox-label">
+                <input type="checkbox" id="login-remember" checked />
+                <span>Remember me</span>
+              </label>
+            </div>
+
+            <div class="auth-divider">OR</div>
+
+            <a href="#" id="forgot-password-btn" class="ig-forgot-link">Forgot password?</a>
+          </form>
+        </div>
+
+        <div class="auth-switch-card">
+          Don't have an account? <a href="register.html" class="auth-link">Sign up</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="auth-footer">
+    <div class="auth-footer-links">
+      <a href="explore.html">Explore</a>
+      <a href="home.html">Feed</a>
+      <a href="settings.html">Privacy</a>
+      <a href="settings.html">Terms</a>
+      <a href="messages.html">Messages</a>
+    </div>
+    <span>&copy; 2026 Lumigram</span>
+  </footer>
+
+  <!-- Forgot / Reset Password Modal -->
+  <div class="modal-backdrop" id="forgot-password-modal" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" style="max-width:380px;">
+      <div class="modal-header">
+        <h2 class="modal-title">Reset Password</h2>
+        <button type="button" class="icon-btn" id="close-forgot-modal" aria-label="Close">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div id="forgot-alert" class="auth-alert" role="alert"></div>
+
+        <form id="forgot-step-1">
+          <p class="text-sm text-muted" style="margin-bottom:12px;">
+            Enter your email or username and we'll generate a 6-digit reset code.
+          </p>
+          <div class="ig-form-group">
+            <input type="text" id="forgot-identifier" class="ig-input" placeholder="Username or email" required />
+          </div>
+          <button type="submit" class="ig-submit-btn">Send Reset Code</button>
+        </form>
+
+        <form id="forgot-step-2" class="hidden">
+          <p class="text-sm text-muted" style="margin-bottom:12px;">
+            Enter the 6-digit code and choose your new password.
+          </p>
+          <div class="ig-form-group">
+            <input type="text" id="reset-code-input" class="ig-input" placeholder="6-digit reset code" maxlength="6" required />
+          </div>
+          <div class="ig-form-group">
+            <div class="input-password-wrap">
+              <input type="password" id="reset-new-password" class="ig-input" placeholder="New password (min 6 chars)" required />
+              <button type="button" class="password-toggle-btn" data-target="reset-new-password">Show</button>
+            </div>
+          </div>
+          <div class="ig-form-group">
+            <div class="input-password-wrap">
+              <input type="password" id="reset-confirm-password" class="ig-input" placeholder="Confirm new password" required />
+              <button type="button" class="password-toggle-btn" data-target="reset-confirm-password">Show</button>
+            </div>
+          </div>
+          <button type="submit" class="ig-submit-btn">Update Password</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

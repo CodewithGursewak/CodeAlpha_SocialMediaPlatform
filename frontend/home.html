@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Home &bull; Lumigram</title>
+  <link rel="icon" type="image/png" href="images/logo.png" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/home.css" />
+  <link rel="stylesheet" href="css/post.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <div id="app-shell"></div>
+
+    <main class="main-content">
+      <div class="home-layout">
+        <section class="feed-column" aria-label="Home Feed">
+          <div class="stories-card">
+            <div class="stories-list" id="stories-list"></div>
+          </div>
+
+          <div class="feed-list" id="feed-list"></div>
+        </section>
+
+        <aside class="suggestions-sidebar" aria-label="Suggested Users">
+          <div class="current-user-card" id="sidebar-current-user"></div>
+
+          <div class="suggestions-header">
+            <span>Suggested for you</span>
+            <a href="explore.html" class="text-xs font-semibold">See All</a>
+          </div>
+
+          <div class="suggestions-list" id="suggestions-list"></div>
+
+          <footer class="suggestions-footer">
+            About &bull; Help &bull; Privacy &bull; Terms<br />
+            &copy; 2026 Lumigram
+          </footer>
+        </aside>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/main.js"></script>
+  <script src="js/follow.js"></script>
+  <script src="js/likes.js"></script>
+  <script src="js/comments.js"></script>
+  <script src="js/posts.js"></script>
+  <script src="js/search.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>

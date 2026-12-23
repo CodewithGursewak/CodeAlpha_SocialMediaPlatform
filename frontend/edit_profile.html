@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Edit Profile &bull; Lumigram</title>
+  <link rel="icon" type="image/png" href="images/logo.png" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/profile.css" />
+  <link rel="stylesheet" href="css/post.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <div id="app-shell"></div>
+
+    <main class="main-content">
+      <div class="settings-container">
+        <section class="settings-card">
+          <h1 class="settings-title">Edit Profile</h1>
+
+          <div class="edit-avatar-banner">
+            <div class="edit-avatar-banner-left">
+              <img src="images/default-profile.png" alt="Profile avatar" id="edit-avatar-preview" class="avatar avatar-lg" />
+              <div>
+                <h3 id="edit-username-heading" class="font-semibold">alex.morgan</h3>
+                <span class="text-xs text-muted">Update your profile photo</span>
+              </div>
+            </div>
+            <label for="edit-avatar-input" class="btn btn-primary btn-sm" style="cursor:pointer;">Change photo</label>
+            <input type="file" id="edit-avatar-input" accept="image/*" class="sr-only" />
+          </div>
+
+          <form id="edit-profile-form">
+            <div class="form-group">
+              <label class="form-label" for="edit-fullname">Full Name</label>
+              <input type="text" id="edit-fullname" class="form-control" required />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="edit-username">Username</label>
+              <input type="text" id="edit-username" class="form-control" required />
+              <span class="form-hint">3–24 characters: letters, numbers, dots and underscores.</span>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="edit-website">Website</label>
+              <input type="url" id="edit-website" class="form-control" placeholder="https://yourwebsite.com" />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="edit-bio">Bio</label>
+              <textarea id="edit-bio" class="form-control" maxlength="160" placeholder="Tell people a bit about yourself..."></textarea>
+            </div>
+
+            <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:12px;">
+              <a href="profile.html" class="btn btn-secondary">Cancel</a>
+              <button type="submit" class="btn btn-primary">Save Changes</button>
+            </div>
+          </form>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/main.js"></script>
+  <script src="js/follow.js"></script>
+  <script src="js/posts.js"></script>
+  <script src="js/search.js"></script>
+  <script src="js/profile.js"></script>
+</body>
+</html>

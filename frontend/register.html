@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign up &bull; Lumigram</title>
+  <link rel="icon" type="image/png" href="images/logo.png" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/auth.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body class="auth-page">
+  <main class="auth-main">
+    <div class="auth-container single-column">
+      <section class="auth-card-stack">
+        <div class="auth-card">
+          <div class="auth-logo-wrap">
+            <img src="images/logo.png" alt="Lumigram logo" />
+            <h1 class="auth-brand-title">Lumigram</h1>
+            <p class="auth-subtitle">Sign up to see photos and videos from your friends.</p>
+          </div>
+
+          <div id="register-alert" class="auth-alert" role="alert"></div>
+
+          <form id="register-form" novalidate>
+            <div class="avatar-upload-field">
+              <img src="images/default-profile.png" alt="Profile preview" id="reg-avatar-preview" class="avatar-upload-preview" />
+              <div class="avatar-upload-info">
+                <p>Profile photo</p>
+                <span>Optional &bull; JPG or PNG</span>
+              </div>
+              <label for="reg-avatar" class="btn btn-secondary btn-sm" style="cursor:pointer;font-size:0.75rem;padding:5px 10px;">Upload</label>
+              <input type="file" id="reg-avatar" accept="image/*" class="sr-only" />
+            </div>
+
+            <div class="ig-form-group">
+              <input
+                type="email"
+                id="reg-email"
+                class="ig-input"
+                placeholder="Email"
+                aria-label="Email"
+                autocomplete="email"
+                required
+              />
+              <span class="ig-error-text" id="reg-email-error"></span>
+            </div>
+
+            <div class="ig-form-group">
+              <input
+                type="text"
+                id="reg-fullname"
+                class="ig-input"
+                placeholder="Full Name"
+                aria-label="Full Name"
+                required
+              />
+              <span class="ig-error-text" id="reg-fullname-error"></span>
+            </div>
+
+            <div class="ig-form-group">
+              <input
+                type="text"
+                id="reg-username"
+                class="ig-input"
+                placeholder="Username (letters, numbers, . or _)"
+                aria-label="Username"
+                autocomplete="username"
+                required
+              />
+              <span class="ig-error-text" id="reg-username-error"></span>
+            </div>
+
+            <div class="ig-form-group">
+              <div class="input-password-wrap">
+                <input
+                  type="password"
+                  id="reg-password"
+                  class="ig-input"
+                  placeholder="Password"
+                  aria-label="Password"
+                  autocomplete="new-password"
+                  required
+                />
+                <button type="button" class="password-toggle-btn" data-target="reg-password" aria-label="Show password">Show</button>
+              </div>
+              <span class="ig-error-text" id="reg-password-error"></span>
+            </div>
+
+            <div class="ig-form-group">
+              <div class="input-password-wrap">
+                <input
+                  type="password"
+                  id="reg-confirm-password"
+                  class="ig-input"
+                  placeholder="Confirm Password"
+                  aria-label="Confirm Password"
+                  autocomplete="new-password"
+                  required
+                />
+                <button type="button" class="password-toggle-btn" data-target="reg-confirm-password" aria-label="Show password">Show</button>
+              </div>
+              <span class="ig-error-text" id="reg-confirm-error"></span>
+            </div>
+
+            <p class="ig-terms-note">
+              By signing up, you agree to our Terms, Privacy Policy and Cookies Policy.
+            </p>
+
+            <button type="submit" class="ig-submit-btn">Sign up</button>
+          </form>
+        </div>
+
+        <div class="auth-switch-card">
+          Have an account? <a href="login.html" class="auth-link">Log in</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="auth-footer">
+    <div class="auth-footer-links">
+      <a href="explore.html">Explore</a>
+      <a href="home.html">Feed</a>
+      <a href="settings.html">Privacy</a>
+      <a href="settings.html">Terms</a>
+      <a href="messages.html">Messages</a>
+    </div>
+    <span>&copy; 2026 Lumigram</span>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

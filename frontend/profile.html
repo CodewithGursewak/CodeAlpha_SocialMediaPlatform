@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profile &bull; Lumigram</title>
+  <link rel="icon" type="image/png" href="images/logo.png" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/profile.css" />
+  <link rel="stylesheet" href="css/post.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <div id="app-shell"></div>
+
+    <main class="main-content">
+      <div class="profile-container">
+        <header class="profile-header" id="profile-header"></header>
+
+        <div class="profile-tabs" role="tablist">
+          <button type="button" class="profile-tab active" data-profile-tab="posts" role="tab">
+            Posts
+          </button>
+          <button type="button" class="profile-tab" data-profile-tab="saved" role="tab">
+            Saved
+          </button>
+        </div>
+
+        <section class="profile-grid" id="profile-grid" aria-label="User Posts Gallery"></section>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/main.js"></script>
+  <script src="js/follow.js"></script>
+  <script src="js/likes.js"></script>
+  <script src="js/comments.js"></script>
+  <script src="js/posts.js"></script>
+  <script src="js/search.js"></script>
+  <script src="js/profile.js"></script>
+</body>
+</html>

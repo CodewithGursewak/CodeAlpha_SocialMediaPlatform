@@ -1,0 +1,200 @@
+/* ==========================================================================
+   Lumigram — Responsive Breakpoints (Tablet & Mobile)
+   ========================================================================== */
+
+@media (max-width: 1120px) {
+  :root {
+    --sidebar-width: var(--sidebar-collapsed);
+  }
+
+  .sidebar {
+    align-items: center;
+    padding: 20px 8px 16px;
+  }
+
+  .sidebar-brand {
+    justify-content: center;
+    padding: 10px 0 24px;
+  }
+
+  .sidebar-brand-name,
+  .nav-label {
+    display: none;
+  }
+
+  .nav-item {
+    justify-content: center;
+    padding: 12px;
+  }
+
+  .nav-badge {
+    left: 34px;
+    top: 6px;
+  }
+
+  .home-layout {
+    grid-template-columns: minmax(0, 600px);
+  }
+
+  .suggestions-sidebar {
+    display: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .auth-container {
+    max-width: 350px;
+  }
+
+  .auth-phone-stage {
+    display: none;
+  }
+
+  .post-modal-split {
+    grid-template-columns: 1fr;
+    max-height: 90vh;
+  }
+
+  .post-modal-media {
+    max-height: 45vh;
+  }
+
+  .post-modal-sidebar {
+    border-left: none;
+    border-top: 1px solid var(--border-light);
+    max-height: 45vh;
+  }
+
+  .create-post-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .upload-dropzone {
+    border-right: none;
+    border-bottom: 1px solid var(--border-light);
+    min-height: 280px;
+  }
+
+  .messages-shell {
+    grid-template-columns: 260px 1fr;
+  }
+}
+
+@media (max-width: 767px) {
+  .sidebar {
+    display: none;
+  }
+
+  .main-content {
+    margin-left: 0;
+    padding-top: var(--mobile-header-height);
+    padding-bottom: var(--mobile-nav-height);
+  }
+
+  .mobile-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: var(--mobile-header-height);
+    background-color: var(--bg-primary);
+    border-bottom: 1px solid var(--border-light);
+    padding: 0 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 120;
+  }
+
+  .mobile-header-brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 700;
+    font-size: 1.2rem;
+  }
+
+  .mobile-header-brand img {
+    width: 26px;
+    height: 26px;
+    border-radius: var(--radius-xs);
+  }
+
+  .mobile-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .mobile-bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: var(--mobile-nav-height);
+    background-color: var(--bg-primary);
+    border-top: 1px solid var(--border-light);
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    z-index: 120;
+  }
+
+  .mobile-bottom-nav .nav-item {
+    width: auto;
+    padding: 8px 12px;
+  }
+
+  .search-drawer {
+    left: 0;
+    top: var(--mobile-header-height);
+    bottom: var(--mobile-nav-height);
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .home-layout {
+    padding: 12px 0 24px;
+    gap: 14px;
+  }
+
+  .stories-card,
+  .post-card {
+    border-left: none;
+    border-right: none;
+    border-radius: 0;
+  }
+
+  .profile-header {
+    grid-template-columns: 92px 1fr;
+    gap: 18px;
+    padding-bottom: 24px;
+  }
+
+  .profile-avatar-ring img {
+    width: 82px;
+    height: 82px;
+  }
+
+  .profile-stats {
+    gap: 18px;
+    font-size: 0.875rem;
+  }
+
+  .profile-tabs {
+    gap: 28px;
+  }
+
+  .messages-shell {
+    height: calc(100vh - var(--mobile-header-height) - var(--mobile-nav-height));
+    grid-template-columns: 1fr;
+  }
+
+  .messages-shell.chat-active .conversations-pane {
+    display: none;
+  }
+
+  .messages-shell:not(.chat-active) .chat-pane {
+    display: none;
+  }
+}
