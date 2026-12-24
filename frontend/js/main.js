@@ -4,8 +4,8 @@
  */
 
 const API_CONFIG = {
-  BASE_URL: "http://localhost:5000/api",
-  SERVER_URL: "http://localhost:5000",
+  BASE_URL: "http://localhost:5001/api",
+  SERVER_URL: "http://localhost:5001",
   USE_BACKEND: true,
 };
 
