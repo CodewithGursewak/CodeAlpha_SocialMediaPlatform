@@ -129,6 +129,8 @@ async function initExplorePage() {
     });
   };
 
+  window.renderExploreGrid = renderGrid;
+
   filterButtons.forEach((btn) => {
     btn.addEventListener("click", () => {
       filterButtons.forEach((b) => b.classList.remove("active"));

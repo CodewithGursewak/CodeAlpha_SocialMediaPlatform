@@ -22,6 +22,39 @@ function sharePost(postId) {
   showToast("Post link copied to clipboard!", "success");
 }
 
+async function deletePost(postId) {
+  const state = LumigramStore.getState();
+  const me = LumigramStore.getCurrentUser();
+  const post = state.posts.find((p) => p.id === postId);
+  if (!post || post.userId !== me.id) return false;
+
+  if (!window.confirm("Delete this post? This action cannot be undone.")) {
+    return false;
+  }
+
+  try {
+    await apiRequest(`/posts/${postId}`, {
+      method: "DELETE",
+    });
+  } catch (err) {
+    if (!String(postId).startsWith("p_") && API_CONFIG.USE_BACKEND) {
+      showToast(err.message || "Could not delete post.", "error");
+      return false;
+    }
+  }
+
+  const latestState = LumigramStore.getState();
+  latestState.posts = latestState.posts.filter((p) => p.id !== postId);
+  LumigramStore.saveState(latestState);
+
+  showToast("Post deleted.", "info");
+
+  if (typeof renderFeed === "function") renderFeed();
+  if (typeof renderProfilePage === "function") renderProfilePage();
+  if (typeof window.renderExploreGrid === "function") window.renderExploreGrid();
+  return true;
+}
+
 function openPostModal(postId) {
   const dialog = document.getElementById("post-detail-dialog");
   if (!dialog) return;
@@ -80,7 +113,14 @@ function openPostModal(postId) {
               ${post.location ? `<span class="post-location">${escapeHtml(post.location)}</span>` : ""}
             </div>
           </a>
-          <button type="button" class="icon-btn" id="close-post-detail-btn" aria-label="Close modal">${ICONS.close}</button>
+          <div style="display:flex;align-items:center;gap:8px;">
+            ${
+              post.userId === me.id
+                ? `<button type="button" class="btn btn-danger btn-sm" id="delete-post-modal-btn">Delete</button>`
+                : ""
+            }
+            <button type="button" class="icon-btn" id="close-post-detail-btn" aria-label="Close modal">${ICONS.close}</button>
+          </div>
         </div>
 
         <div class="post-modal-comments" id="modal-comments-list">
@@ -136,6 +176,15 @@ function openPostModal(postId) {
   document.getElementById("close-post-detail-btn").addEventListener("click", () => {
     closeModal("post-detail-modal");
   });
+
+  const deletePostBtn = document.getElementById("delete-post-modal-btn");
+  if (deletePostBtn) {
+    deletePostBtn.addEventListener("click", async () => {
+      if (await deletePost(post.id)) {
+        closeModal("post-detail-modal");
+      }
+    });
+  }
 
   dialog.querySelector(`[data-like-btn="${post.id}"]`).addEventListener("click", () => toggleLike(post.id));
   dialog.querySelector(`[data-bookmark-btn="${post.id}"]`).addEventListener("click", () => toggleBookmark(post.id));
@@ -312,10 +361,21 @@ function bindCreatePostForm(onSuccess, onCancel) {
     state.posts.unshift(newPost);
     LumigramStore.saveState(state);
 
-    apiRequest("/posts", {
-      method: "POST",
-      body: JSON.stringify({ image: selectedImageData, caption, location }),
-    }).catch(() => {});
+    try {
+      const res = await apiRequest("/posts", {
+        method: "POST",
+        body: JSON.stringify({ image: selectedImageData, caption, location }),
+      });
+      if (res && res.post) {
+        const latestState = LumigramStore.getState();
+        const created = latestState.posts.find((p) => p.id === newPost.id);
+        if (created) {
+          created.id = res.post._id || res.post.id;
+          if (res.post.image) created.image = resolveMediaUrl(res.post.image);
+          LumigramStore.saveState(latestState);
+        }
+      }
+    } catch (_) {}
 
     showToast("Post published!", "success");
     if (onSuccess) onSuccess(newPost);

@@ -100,7 +100,14 @@ function renderFeed() {
                 ${post.location ? `<span class="post-location">${escapeHtml(post.location)}</span>` : ""}
               </div>
             </a>
-            <button type="button" class="icon-btn" data-open-post="${post.id}" aria-label="Post options">${ICONS.more}</button>
+            <div style="display:flex;align-items:center;gap:8px;">
+              ${
+                post.userId === me.id
+                  ? `<button type="button" class="btn btn-danger btn-sm" data-delete-post="${post.id}">Delete</button>`
+                  : ""
+              }
+              <button type="button" class="icon-btn" data-open-post="${post.id}" aria-label="Post options">${ICONS.more}</button>
+            </div>
           </header>
 
           <div class="post-media" data-double-like="${post.id}">
@@ -179,6 +186,10 @@ function renderFeed() {
 
   feedEl.querySelectorAll("[data-open-post]").forEach((btn) => {
     btn.addEventListener("click", () => openPostModal(btn.getAttribute("data-open-post")));
+  });
+
+  feedEl.querySelectorAll("[data-delete-post]").forEach((btn) => {
+    btn.addEventListener("click", () => deletePost(btn.getAttribute("data-delete-post")));
   });
 
   feedEl.querySelectorAll("[data-double-like]").forEach((media) => {
