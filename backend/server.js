@@ -28,19 +28,27 @@ app.use(
   })
 );
 
+const allowedOrigins = [
+  process.env.CLIENT_URL?.trim().replace(/\/$/, ""),
+  "http://localhost:5500",
+  "http://localhost:5001",
+  "http://127.0.0.1:5500",
+  "http://127.0.0.1:5001",
+].filter(Boolean);
+
 app.use(
   cors({
     origin: (origin, callback) => {
-      if (
-        !origin ||
-        origin === process.env.CLIENT_URL ||
-        /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin)
-      ) {
+      if (!origin || allowedOrigins.includes(origin.replace(/\/$/, ""))) {
         return callback(null, true);
       }
+
+      console.log("Blocked CORS origin:", origin);
       return callback(new Error("Not allowed by CORS"));
     },
     credentials: true,
+    methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+    allowedHeaders: ["Content-Type", "Authorization"],
   })
 );
 
