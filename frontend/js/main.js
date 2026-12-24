@@ -634,7 +634,7 @@ async function syncBackendData() {
       usersRes.users.forEach((u) => upsertBackendUser(u, false));
     }
 
-    if (postsRes && Array.isArray(postsRes.posts) && postsRes.posts.length > 0) {
+    if (postsRes && Array.isArray(postsRes.posts)) {
       state.posts = postsRes.posts.map((p) => {
         if (p.user && typeof p.user === "object") {
           upsertBackendUser(p.user, false);
