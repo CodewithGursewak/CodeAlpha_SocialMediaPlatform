@@ -3,9 +3,19 @@
  * Prepared for Node.js + Express.js + MongoDB Atlas + Mongoose backend.
  */
 
+const IS_LOCAL =
+  window.location.hostname === "localhost" ||
+  window.location.hostname === "127.0.0.1";
+
 const API_CONFIG = {
-  BASE_URL: "http://localhost:5001/api",
-  SERVER_URL: "http://localhost:5001",
+  BASE_URL: IS_LOCAL
+    ? "http://localhost:5001/api"
+    : `${window.location.origin}/api`,
+
+  SERVER_URL: IS_LOCAL
+    ? "http://localhost:5001"
+    : window.location.origin,
+
   USE_BACKEND: true,
 };
 
