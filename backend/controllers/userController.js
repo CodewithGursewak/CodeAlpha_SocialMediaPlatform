@@ -18,7 +18,34 @@ const searchUsers = asyncHandler(async (req, res) => {
     : {};
 
   const users = await User.find(filter).select("-password").limit(25);
-  res.json({ users });
+  const userIds = users.map((u) => u._id);
+  const follows = userIds.length
+    ? await Follow.find({
+        $or: [{ follower: { $in: userIds } }, { following: { $in: userIds } }],
+      }).select("follower following")
+    : [];
+
+  const followersMap = new Map();
+  const followingMap = new Map();
+  follows.forEach((f) => {
+    const followerId = String(f.follower);
+    const followingId = String(f.following);
+    if (!followersMap.has(followingId)) followersMap.set(followingId, []);
+    followersMap.get(followingId).push(followerId);
+    if (!followingMap.has(followerId)) followingMap.set(followerId, []);
+    followingMap.get(followerId).push(followingId);
+  });
+
+  const enrichedUsers = users.map((u) => {
+    const id = String(u._id);
+    return {
+      ...u.toObject(),
+      followers: followersMap.get(id) || [],
+      following: followingMap.get(id) || [],
+    };
+  });
+
+  res.json({ users: enrichedUsers });
 });
 
 // @desc    Get user profile by username

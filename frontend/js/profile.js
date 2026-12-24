@@ -48,7 +48,7 @@ function renderProfilePage() {
           <strong data-follower-count="${profileUser.id}">${(profileUser.followers || []).length}</strong> followers
         </button>
         <button type="button" class="profile-stat-btn" id="open-following-btn">
-          <strong>${(profileUser.following || []).length}</strong> following
+          <strong data-following-count="${profileUser.id}">${(profileUser.following || []).length}</strong> following
         </button>
       </div>
 

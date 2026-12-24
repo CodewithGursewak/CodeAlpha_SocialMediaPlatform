@@ -590,8 +590,16 @@ function upsertBackendUser(rawUser, setCurrent = false) {
     avatar: resolveMediaUrl(rawUser.avatar),
     bio: rawUser.bio || "",
     website: rawUser.website || "",
-    followers: rawUser.followers || [],
-    following: rawUser.following || [],
+    followers: Array.isArray(rawUser.followers)
+      ? rawUser.followers.map(String)
+      : existing
+      ? existing.followers || []
+      : [],
+    following: Array.isArray(rawUser.following)
+      ? rawUser.following.map(String)
+      : existing
+      ? existing.following || []
+      : [],
     isPrivate: Boolean(rawUser.isPrivate),
     showActivity: rawUser.showActivity !== false,
     emailNotifications: rawUser.emailNotifications !== false,

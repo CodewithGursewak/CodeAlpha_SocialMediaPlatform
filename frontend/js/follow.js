@@ -33,7 +33,15 @@ async function toggleFollow(targetUserId) {
 
   LumigramStore.saveState(state);
 
-  apiRequest(`/users/${targetUserId}/follow`, { method: "POST" }).catch(() => {});
+  apiRequest(`/users/${targetUserId}/follow`, { method: "POST" })
+    .then((res) => {
+      if (res && typeof res.followersCount === "number") {
+        document.querySelectorAll(`[data-follower-count="${targetUserId}"]`).forEach((el) => {
+          el.textContent = res.followersCount;
+        });
+      }
+    })
+    .catch(() => {});
 
   // Sync all follow buttons for this user across the page
   document.querySelectorAll(`[data-follow-btn="${targetUserId}"]`).forEach((btn) => {
@@ -42,11 +50,13 @@ async function toggleFollow(targetUserId) {
     btn.classList.toggle("btn-secondary", nowFollowing);
   });
 
-  // Update follower counter if visible on profile page
-  const followerCountEl = document.querySelector(`[data-follower-count="${targetUserId}"]`);
-  if (followerCountEl) {
-    followerCountEl.textContent = target.followers.length;
-  }
+  // Update follower counter for target and following counter for current user in real time
+  document.querySelectorAll(`[data-follower-count="${targetUserId}"]`).forEach((el) => {
+    el.textContent = target.followers.length;
+  });
+  document.querySelectorAll(`[data-following-count="${me.id}"]`).forEach((el) => {
+    el.textContent = me.following.length;
+  });
 
   return nowFollowing;
 }

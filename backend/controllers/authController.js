@@ -1,4 +1,5 @@
 const User = require("../models/User");
+const Follow = require("../models/Follow");
 const generateToken = require("../utils/generateToken");
 const asyncHandler = require("../utils/asyncHandler");
 
@@ -75,7 +76,18 @@ const loginUser = asyncHandler(async (req, res) => {
 // @desc    Get current logged in user
 // @route   GET /api/auth/me
 const getMe = asyncHandler(async (req, res) => {
-  res.json({ user: req.user });
+  const [followers, following] = await Promise.all([
+    Follow.find({ following: req.user._id }).select("follower"),
+    Follow.find({ follower: req.user._id }).select("following"),
+  ]);
+
+  res.json({
+    user: {
+      ...req.user.toObject(),
+      followers: followers.map((f) => String(f.follower)),
+      following: following.map((f) => String(f.following)),
+    },
+  });
 });
 
 // @desc    Request password reset code
