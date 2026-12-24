@@ -9,11 +9,11 @@ const IS_LOCAL =
 
 const API_CONFIG = {
   BASE_URL: IS_LOCAL
-    ? "http://localhost:5001/api"
+    ? "https://codealpha-socialmediaplatform-lx1l.onrender.com/"
     : `${window.location.origin}/api`,
 
   SERVER_URL: IS_LOCAL
-    ? "http://localhost:5001"
+    ? "https://codealpha-socialmediaplatform-lx1l.onrender.com/"
     : window.location.origin,
 
   USE_BACKEND: true,
