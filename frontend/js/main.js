@@ -11,11 +11,9 @@ const API_CONFIG = {
   BASE_URL: IS_LOCAL
     ? "http://localhost:5001/api"
     : `${window.location.origin}/api`,
-
   SERVER_URL: IS_LOCAL
     ? "http://localhost:5001"
     : window.location.origin,
-
   USE_BACKEND: true,
 };
 

@@ -28,27 +28,40 @@ app.use(
   })
 );
 
-const allowedOrigins = [
-  process.env.CLIENT_URL?.trim().replace(/\/$/, ""),
-  "http://localhost:5500",
-  "http://localhost:5001",
-  "http://127.0.0.1:5500",
-  "http://127.0.0.1:5001",
-].filter(Boolean);
+const configuredOrigins = [
+  process.env.CLIENT_URL,
+  process.env.RENDER_EXTERNAL_URL,
+]
+  .map((url) => url && url.trim().replace(/\/$/, ""))
+  .filter(Boolean);
 
 app.use(
-  cors({
-    origin: (origin, callback) => {
-      if (!origin || allowedOrigins.includes(origin.replace(/\/$/, ""))) {
-        return callback(null, true);
-      }
+  cors((req, callback) => {
+    const origin = req.header("Origin");
+    const normalizedOrigin = origin ? origin.replace(/\/$/, "") : "";
+    const host = req.header("x-forwarded-host") || req.header("host");
+    const proto = (req.header("x-forwarded-proto") || req.protocol || "http")
+      .split(",")[0]
+      .trim();
+    const requestOrigin = host ? `${proto}://${host}` : "";
 
-      console.log("Blocked CORS origin:", origin);
-      return callback(new Error("Not allowed by CORS"));
-    },
-    credentials: true,
-    methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
-    allowedHeaders: ["Content-Type", "Authorization"],
+    const isAllowed =
+      !normalizedOrigin ||
+      normalizedOrigin === requestOrigin ||
+      configuredOrigins.includes(normalizedOrigin) ||
+      /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(normalizedOrigin) ||
+      /^https:\/\/[a-z0-9-]+\.onrender\.com$/.test(normalizedOrigin);
+
+    if (isAllowed) {
+      return callback(null, {
+        origin: true,
+        credentials: true,
+        methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+        allowedHeaders: ["Content-Type", "Authorization"],
+      });
+    }
+
+    return callback(new Error("Not allowed by CORS"));
   })
 );
 
