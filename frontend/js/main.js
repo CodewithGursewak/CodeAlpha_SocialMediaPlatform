@@ -582,6 +582,10 @@ function upsertBackendUser(rawUser, setCurrent = false) {
   if (!rawUser) return null;
   const state = LumigramStore.getState();
   const id = rawUser.id || rawUser._id;
+  const idx = state.users.findIndex(
+    (u) => u.id === id || (rawUser.username && u.username === rawUser.username)
+  );
+  const existing = idx >= 0 ? state.users[idx] : null;
   const normalized = {
     id,
     username: rawUser.username,
@@ -605,7 +609,6 @@ function upsertBackendUser(rawUser, setCurrent = false) {
     emailNotifications: rawUser.emailNotifications !== false,
   };
 
-  const idx = state.users.findIndex((u) => u.id === id || u.username === normalized.username);
   if (idx >= 0) {
     state.users[idx] = { ...state.users[idx], ...normalized };
   } else {
