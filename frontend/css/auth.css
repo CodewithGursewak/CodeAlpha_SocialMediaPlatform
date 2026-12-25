@@ -1,5 +1,5 @@
-/* ==========================================================================
-   Lumigram — Instagram-Inspired Authentication Pages (Login & Register)
+﻿/* ==========================================================================
+   Connectify â€” Instagram-Inspired Authentication Pages (Login & Register)
    ========================================================================== */
 
 .auth-page {
@@ -161,7 +161,7 @@
   color: #262626;
 }
 
-/* Right Side — Classic 350px Instagram Card Stack */
+/* Right Side â€” Classic 350px Instagram Card Stack */
 .auth-card-stack {
   width: 100%;
   max-width: 350px;

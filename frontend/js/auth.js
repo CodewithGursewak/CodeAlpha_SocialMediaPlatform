@@ -1,5 +1,5 @@
-/**
- * Lumigram — Authentication & Validation (Login, Register, Logout)
+﻿/**
+ * Connectify â€” Authentication & Validation (Login, Register, Logout)
  */
 
 const USERNAME_REGEX = /^[a-zA-Z0-9._]{3,24}$/;
@@ -178,7 +178,7 @@ function initLoginPage() {
         throw new Error("Invalid server response. Please try again.");
       }
 
-      localStorage.setItem("lumigram_token", apiRes.token);
+      localStorage.setItem("connectify_token", apiRes.token);
       if (apiRes.user && typeof upsertBackendUser === "function") {
         upsertBackendUser(apiRes.user, true);
       }
@@ -245,7 +245,7 @@ function initRegisterPage() {
       showFieldError(
         usernameInput,
         errEl,
-        "3–24 chars: letters, numbers, dots (.) and underscores (_) only."
+        "3â€“24 chars: letters, numbers, dots (.) and underscores (_) only."
       );
     } else {
       showFieldError(usernameInput, errEl, "");
@@ -273,7 +273,7 @@ function initRegisterPage() {
       showFieldError(
         usernameInput,
         document.getElementById("reg-username-error"),
-        "Username must be 3–24 characters using only letters, numbers, dots, and underscores."
+        "Username must be 3â€“24 characters using only letters, numbers, dots, and underscores."
       );
       valid = false;
     } else {
@@ -313,7 +313,7 @@ function initRegisterPage() {
         throw new Error("Could not register account. Please try again.");
       }
 
-      localStorage.setItem("lumigram_token", apiRes.token);
+      localStorage.setItem("connectify_token", apiRes.token);
       if (apiRes.user && typeof upsertBackendUser === "function") {
         upsertBackendUser(apiRes.user, true);
       }
@@ -335,7 +335,7 @@ function initRegisterPage() {
 }
 
 function logoutUser() {
-  localStorage.removeItem("lumigram_token");
+  localStorage.removeItem("connectify_token");
   localStorage.removeItem(STORAGE_KEY);
   showToast("Signed out successfully.", "info");
   setTimeout(() => {

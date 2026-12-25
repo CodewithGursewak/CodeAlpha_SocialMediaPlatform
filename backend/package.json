@@ -1,7 +1,7 @@
-{
-  "name": "lumigram-backend",
+﻿{
+  "name": "connectify-backend",
   "version": "1.0.0",
-  "description": "Node.js + Express + MongoDB Atlas backend for Lumigram social media frontend",
+  "description": "Node.js + Express + MongoDB Atlas backend for Connectify social media frontend",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",

@@ -1,5 +1,5 @@
-/**
- * Lumigram — Posts Creation, Detail Modal & Sharing
+﻿/**
+ * Connectify â€” Posts Creation, Detail Modal & Sharing
  */
 
 function sharePost(postId) {
@@ -23,8 +23,8 @@ function sharePost(postId) {
 }
 
 async function deletePost(postId) {
-  const state = LumigramStore.getState();
-  const me = LumigramStore.getCurrentUser();
+  const state = ConnectifyStore.getState();
+  const me = ConnectifyStore.getCurrentUser();
   const post = state.posts.find((p) => p.id === postId);
   if (!post || post.userId !== me.id) return false;
 
@@ -43,9 +43,9 @@ async function deletePost(postId) {
     }
   }
 
-  const latestState = LumigramStore.getState();
+  const latestState = ConnectifyStore.getState();
   latestState.posts = latestState.posts.filter((p) => p.id !== postId);
-  LumigramStore.saveState(latestState);
+  ConnectifyStore.saveState(latestState);
 
   showToast("Post deleted.", "info");
 
@@ -59,18 +59,18 @@ function openPostModal(postId) {
   const dialog = document.getElementById("post-detail-dialog");
   if (!dialog) return;
 
-  const state = LumigramStore.getState();
-  const me = LumigramStore.getCurrentUser();
+  const state = ConnectifyStore.getState();
+  const me = ConnectifyStore.getCurrentUser();
   const post = state.posts.find((p) => p.id === postId);
   if (!post) return;
 
-  const author = LumigramStore.getUserById(post.userId) || me;
+  const author = ConnectifyStore.getUserById(post.userId) || me;
   const liked = post.likes.includes(me.id);
   const bookmarked = (post.bookmarks || []).includes(me.id);
 
   const commentsHtml = post.comments
     .map((c) => {
-      const commenter = LumigramStore.getUserById(c.userId) || {
+      const commenter = ConnectifyStore.getUserById(c.userId) || {
         username: "user",
         avatar: "images/default-profile.png",
       };
@@ -216,7 +216,7 @@ function openPostModal(postId) {
 }
 
 function createPostFormMarkup() {
-  const me = LumigramStore.getCurrentUser();
+  const me = ConnectifyStore.getCurrentUser();
   return `
     <form id="create-post-form">
       <div class="upload-dropzone" id="upload-dropzone" style="min-height:240px;border-radius:var(--radius-md);border:1px dashed var(--border-color);margin-bottom:16px;">
@@ -342,8 +342,8 @@ function bindCreatePostForm(onSuccess, onCancel) {
 
     const caption = captionInput.value.trim();
     const location = locationInput.value.trim();
-    const state = LumigramStore.getState();
-    const me = LumigramStore.getCurrentUser();
+    const state = ConnectifyStore.getState();
+    const me = ConnectifyStore.getCurrentUser();
 
     const newPost = {
       id: `p_${Date.now()}`,
@@ -359,7 +359,7 @@ function bindCreatePostForm(onSuccess, onCancel) {
     };
 
     state.posts.unshift(newPost);
-    LumigramStore.saveState(state);
+    ConnectifyStore.saveState(state);
 
     try {
       const res = await apiRequest("/posts", {
@@ -367,12 +367,12 @@ function bindCreatePostForm(onSuccess, onCancel) {
         body: JSON.stringify({ image: selectedImageData, caption, location }),
       });
       if (res && res.post) {
-        const latestState = LumigramStore.getState();
+        const latestState = ConnectifyStore.getState();
         const created = latestState.posts.find((p) => p.id === newPost.id);
         if (created) {
           created.id = res.post._id || res.post.id;
           if (res.post.image) created.image = resolveMediaUrl(res.post.image);
-          LumigramStore.saveState(latestState);
+          ConnectifyStore.saveState(latestState);
         }
       }
     } catch (_) {}

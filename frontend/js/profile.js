@@ -1,5 +1,5 @@
-/**
- * Lumigram — Profile, Edit Profile & Settings Pages
+﻿/**
+ * Connectify â€” Profile, Edit Profile & Settings Pages
  */
 
 function renderProfilePage() {
@@ -10,10 +10,10 @@ function renderProfilePage() {
   const params = new URLSearchParams(window.location.search);
   const requestedUsername = params.get("user");
 
-  const state = LumigramStore.getState();
-  const me = LumigramStore.getCurrentUser();
+  const state = ConnectifyStore.getState();
+  const me = ConnectifyStore.getCurrentUser();
   const profileUser = requestedUsername
-    ? LumigramStore.getUserByUsername(requestedUsername) || me
+    ? ConnectifyStore.getUserByUsername(requestedUsername) || me
     : me;
 
   const isOwnProfile = profileUser.id === me.id;
@@ -116,8 +116,8 @@ function initEditProfilePage() {
   if (!form) return;
 
   renderAppShell("profile");
-  const state = LumigramStore.getState();
-  const me = LumigramStore.getCurrentUser();
+  const state = ConnectifyStore.getState();
+  const me = ConnectifyStore.getCurrentUser();
 
   const avatarPreview = document.getElementById("edit-avatar-preview");
   const avatarInput = document.getElementById("edit-avatar-input");
@@ -150,7 +150,7 @@ function initEditProfilePage() {
     e.preventDefault();
     const newUsername = usernameInput.value.trim();
     if (!/^[a-zA-Z0-9._]{3,24}$/.test(newUsername)) {
-      showToast("Username must be 3–24 chars (letters, numbers, . or _).", "error");
+      showToast("Username must be 3â€“24 chars (letters, numbers, . or _).", "error");
       return;
     }
 
@@ -161,7 +161,7 @@ function initEditProfilePage() {
       userRecord.website = websiteInput.value.trim();
       userRecord.bio = bioInput.value.trim();
       userRecord.avatar = nextAvatar;
-      LumigramStore.saveState(state);
+      ConnectifyStore.saveState(state);
     }
 
     apiRequest("/users/me", {
@@ -189,8 +189,8 @@ function initSettingsPage() {
   renderAppShell("settings");
   if (typeof initPasswordToggles === "function") initPasswordToggles();
 
-  const state = LumigramStore.getState();
-  const me = LumigramStore.getCurrentUser();
+  const state = ConnectifyStore.getState();
+  const me = ConnectifyStore.getCurrentUser();
 
   const emailInput = document.getElementById("settings-email");
   const fullnameInput = document.getElementById("settings-fullname");
@@ -212,7 +212,7 @@ function initSettingsPage() {
     if (userRecord) {
       userRecord.email = emailInput.value.trim();
       userRecord.fullName = fullnameInput.value.trim();
-      LumigramStore.saveState(state);
+      ConnectifyStore.saveState(state);
     }
     showToast("Account details saved.", "success");
   });
@@ -224,7 +224,7 @@ function initSettingsPage() {
         userRecord.isPrivate = privateToggle.checked;
         userRecord.showActivity = activityToggle.checked;
         userRecord.emailNotifications = emailNotifToggle.checked;
-        LumigramStore.saveState(state);
+        ConnectifyStore.saveState(state);
       }
       showToast("Privacy preferences updated.", "info");
     });
@@ -248,7 +248,7 @@ function initSettingsPage() {
     const userRecord = state.users.find((u) => u.id === me.id);
     if (userRecord) {
       userRecord.password = next;
-      LumigramStore.saveState(state);
+      ConnectifyStore.saveState(state);
     }
     passwordForm.reset();
     showToast("Password changed successfully.", "success");

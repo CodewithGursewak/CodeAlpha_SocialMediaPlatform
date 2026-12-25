@@ -1,10 +1,10 @@
-/**
- * Lumigram — Post Likes & Bookmarks
+﻿/**
+ * Connectify â€” Post Likes & Bookmarks
  */
 
 async function toggleLike(postId, options = {}) {
-  const state = LumigramStore.getState();
-  const me = LumigramStore.getCurrentUser();
+  const state = ConnectifyStore.getState();
+  const me = ConnectifyStore.getCurrentUser();
   const post = state.posts.find((p) => p.id === postId);
   if (!post) return null;
 
@@ -21,7 +21,7 @@ async function toggleLike(postId, options = {}) {
     post.likes.splice(idx, 1);
   }
 
-  LumigramStore.saveState(state);
+  ConnectifyStore.saveState(state);
 
   apiRequest(`/posts/${postId}/like`, { method: "POST" }).catch(() => {});
 
@@ -43,8 +43,8 @@ async function toggleLike(postId, options = {}) {
 }
 
 async function toggleBookmark(postId) {
-  const state = LumigramStore.getState();
-  const me = LumigramStore.getCurrentUser();
+  const state = ConnectifyStore.getState();
+  const me = ConnectifyStore.getCurrentUser();
   const post = state.posts.find((p) => p.id === postId);
   if (!post) return;
 
@@ -60,7 +60,7 @@ async function toggleBookmark(postId) {
     showToast("Removed from saved.", "info");
   }
 
-  LumigramStore.saveState(state);
+  ConnectifyStore.saveState(state);
   apiRequest(`/posts/${postId}/bookmark`, { method: "POST" }).catch(() => {});
 
   document.querySelectorAll(`[data-bookmark-btn="${postId}"]`).forEach((btn) => {

@@ -1,11 +1,11 @@
-/**
- * Lumigram — User Search Drawer & Explore Page Discovery
+﻿/**
+ * Connectify â€” User Search Drawer & Explore Page Discovery
  */
 
 function renderSearchUserList(container, query) {
   if (!container) return;
-  const state = LumigramStore.getState();
-  const me = LumigramStore.getCurrentUser();
+  const state = ConnectifyStore.getState();
+  const me = ConnectifyStore.getCurrentUser();
   const q = String(query || "").trim().toLowerCase();
 
   const matches = state.users.filter((u) => {
@@ -96,7 +96,7 @@ async function initExplorePage() {
   let currentCategory = "all";
 
   const renderGrid = () => {
-    const state = LumigramStore.getState();
+    const state = ConnectifyStore.getState();
     let posts = [...state.posts];
 
     if (currentCategory !== "all") {
@@ -147,8 +147,8 @@ async function initExplorePage() {
         usersStrip.classList.add("hidden");
         return;
       }
-      const state = LumigramStore.getState();
-      const me = LumigramStore.getCurrentUser();
+      const state = ConnectifyStore.getState();
+      const me = ConnectifyStore.getCurrentUser();
       const matches = state.users.filter(
         (u) =>
           u.username.toLowerCase().includes(q) ||

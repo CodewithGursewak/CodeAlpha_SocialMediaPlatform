@@ -1,4 +1,4 @@
-const Post = require("../models/Post");
+﻿const Post = require("../models/Post");
 const Like = require("../models/Like");
 const Comment = require("../models/Comment");
 const { cloudinary, isCloudinaryConfigured } = require("../config/cloudinary");
@@ -46,7 +46,7 @@ const createPost = asyncHandler(async (req, res) => {
 
   if (req.file) {
     if (isCloudinaryConfigured()) {
-      const result = await cloudinary.uploader.upload(req.file.path, { folder: "lumigram/posts" });
+      const result = await cloudinary.uploader.upload(req.file.path, { folder: "connectify/posts" });
       imageUrl = result.secure_url;
     } else {
       imageUrl = `/uploads/${req.file.filename}`;

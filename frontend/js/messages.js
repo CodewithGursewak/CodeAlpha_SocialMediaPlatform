@@ -1,5 +1,5 @@
-/**
- * Lumigram — Direct Messages & Chat Interface
+﻿/**
+ * Connectify â€” Direct Messages & Chat Interface
  */
 
 function initMessagesPage() {
@@ -15,8 +15,8 @@ function initMessagesPage() {
   const chatForm = document.getElementById("chat-form");
   const chatInput = document.getElementById("chat-input");
 
-  const state = LumigramStore.getState();
-  const me = LumigramStore.getCurrentUser();
+  const state = ConnectifyStore.getState();
+  const me = ConnectifyStore.getCurrentUser();
 
   // Support opening a specific user's thread via ?user=username
   const params = new URLSearchParams(window.location.search);
@@ -24,7 +24,7 @@ function initMessagesPage() {
   let activeConvId = state.conversations[0]?.id || null;
 
   if (targetUsername) {
-    const targetUser = LumigramStore.getUserByUsername(targetUsername);
+    const targetUser = ConnectifyStore.getUserByUsername(targetUsername);
     if (targetUser && targetUser.id !== me.id) {
       let existing = state.conversations.find((c) => c.userId === targetUser.id);
       if (!existing) {
@@ -36,7 +36,7 @@ function initMessagesPage() {
           messages: [],
         };
         state.conversations.unshift(existing);
-        LumigramStore.saveState(state);
+        ConnectifyStore.saveState(state);
       }
       activeConvId = existing.id;
     }
@@ -45,7 +45,7 @@ function initMessagesPage() {
   const renderConversations = (filter = "") => {
     const q = filter.trim().toLowerCase();
     const list = state.conversations.filter((c) => {
-      const u = LumigramStore.getUserById(c.userId);
+      const u = ConnectifyStore.getUserById(c.userId);
       if (!u) return false;
       return !q || u.username.toLowerCase().includes(q) || u.fullName.toLowerCase().includes(q);
     });
@@ -57,7 +57,7 @@ function initMessagesPage() {
 
     convListEl.innerHTML = list
       .map((conv) => {
-        const u = LumigramStore.getUserById(conv.userId);
+        const u = ConnectifyStore.getUserById(conv.userId);
         const lastMsg = conv.messages[conv.messages.length - 1];
         return `
           <button type="button" class="conversation-item ${conv.id === activeConvId ? "active" : ""} ${conv.unread ? "unread" : ""}" data-conv-id="${conv.id}">
@@ -82,7 +82,7 @@ function initMessagesPage() {
         activeConvId = btn.getAttribute("data-conv-id");
         const conv = state.conversations.find((c) => c.id === activeConvId);
         if (conv) conv.unread = false;
-        LumigramStore.saveState(state);
+        ConnectifyStore.saveState(state);
         shell.classList.add("chat-active");
         renderConversations(convSearchInput.value);
         renderChat();
@@ -98,7 +98,7 @@ function initMessagesPage() {
       return;
     }
 
-    const peer = LumigramStore.getUserById(conv.userId);
+    const peer = ConnectifyStore.getUserById(conv.userId);
     chatHeaderEl.innerHTML = `
       <div class="chat-header-user">
         <button type="button" class="icon-btn" id="mobile-chat-back" aria-label="Back to conversations" style="display:none;">
@@ -164,7 +164,7 @@ function initMessagesPage() {
       time: timeLabel,
     });
     conv.unread = false;
-    LumigramStore.saveState(state);
+    ConnectifyStore.saveState(state);
 
     apiRequest(`/messages/${conv.userId}`, {
       method: "POST",

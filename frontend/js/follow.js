@@ -1,14 +1,14 @@
-/**
- * Lumigram — Follow / Unfollow Users
+﻿/**
+ * Connectify â€” Follow / Unfollow Users
  */
 
 function isFollowing(targetUserId) {
-  const me = LumigramStore.getCurrentUser();
+  const me = ConnectifyStore.getCurrentUser();
   return Array.isArray(me.following) && me.following.includes(targetUserId);
 }
 
 async function toggleFollow(targetUserId) {
-  const state = LumigramStore.getState();
+  const state = ConnectifyStore.getState();
   const me = state.users.find((u) => u.id === state.currentUserId);
   const target = state.users.find((u) => u.id === targetUserId);
   if (!me || !target || me.id === target.id) return null;
@@ -31,7 +31,7 @@ async function toggleFollow(targetUserId) {
     showToast(`Unfollowed @${target.username}`, "info");
   }
 
-  LumigramStore.saveState(state);
+  ConnectifyStore.saveState(state);
 
   apiRequest(`/users/${targetUserId}/follow`, { method: "POST" })
     .then((res) => {

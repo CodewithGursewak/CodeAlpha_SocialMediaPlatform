@@ -1,5 +1,5 @@
-/**
- * Lumigram — Core Application State, Fetch API Layer & Shared UI Shell
+﻿/**
+ * Connectify â€” Core Application State, Fetch API Layer & Shared UI Shell
  * Prepared for Node.js + Express.js + MongoDB Atlas + Mongoose backend.
  */
 
@@ -29,7 +29,7 @@ function resolveMediaUrl(url) {
   return url;
 }
 
-const STORAGE_KEY = "lumigram_app_state_v1";
+const STORAGE_KEY = "connectify_app_state_v1";
 
 /**
  * Reusable Fetch API wrapper with JWT Bearer token support.
@@ -41,7 +41,7 @@ async function apiRequest(endpoint, options = {}) {
     return null;
   }
 
-  const token = localStorage.getItem("lumigram_token");
+  const token = localStorage.getItem("connectify_token");
   const isFormData = options.body instanceof FormData;
   const headers = {
     ...(isFormData ? {} : { "Content-Type": "application/json" }),
@@ -98,7 +98,7 @@ function createInitialState() {
         id: "u_me",
         username: "alex.morgan",
         fullName: "Alex Morgan",
-        email: "alex@lumigram.app",
+        email: "alex@connectify.app",
         password: "password123",
         avatar: "images/posts/avatar-1.jpg",
         bio: "Visual storyteller & coffee minimalist.\nCapturing light, architecture & quiet mornings.",
@@ -113,7 +113,7 @@ function createInitialState() {
         id: "u_2",
         username: "daniel.k",
         fullName: "Daniel Kim",
-        email: "daniel@lumigram.app",
+        email: "daniel@connectify.app",
         password: "password123",
         avatar: "images/posts/avatar-2.jpg",
         bio: "Alpine trails, 35mm film & golden hour chaser.",
@@ -126,7 +126,7 @@ function createInitialState() {
         id: "u_3",
         username: "sofia.lin",
         fullName: "Sofia Lin",
-        email: "sofia@lumigram.app",
+        email: "sofia@connectify.app",
         password: "password123",
         avatar: "images/posts/avatar-3.jpg",
         bio: "Product designer. Obsessed with typography & clean spaces.",
@@ -139,7 +139,7 @@ function createInitialState() {
         id: "u_4",
         username: "noah.rivera",
         fullName: "Noah Rivera",
-        email: "noah@lumigram.app",
+        email: "noah@connectify.app",
         password: "password123",
         avatar: "images/posts/avatar-4.jpg",
         bio: "Coastal architecture & digital art experiments.",
@@ -152,7 +152,7 @@ function createInitialState() {
         id: "u_5",
         username: "maya.chen",
         fullName: "Maya Chen",
-        email: "maya@lumigram.app",
+        email: "maya@connectify.app",
         password: "password123",
         avatar: "images/default-profile.png",
         bio: "Matcha, ceramics & weekend road trips.",
@@ -323,7 +323,7 @@ function createInitialState() {
   };
 }
 
-const LumigramStore = {
+const ConnectifyStore = {
   getState() {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
@@ -399,8 +399,8 @@ function renderAppShell(activePage) {
   const shellTarget = document.getElementById("app-shell");
   if (!shellTarget) return;
 
-  const state = LumigramStore.getState();
-  const me = LumigramStore.getCurrentUser();
+  const state = ConnectifyStore.getState();
+  const me = ConnectifyStore.getCurrentUser();
   if (!me) {
     window.location.replace("login.html");
     return;
@@ -412,8 +412,8 @@ function renderAppShell(activePage) {
     <aside class="sidebar" aria-label="Primary Navigation">
       <div>
         <a href="home.html" class="sidebar-brand">
-          <img src="images/logo.png" alt="Lumigram logo" />
-          <span class="sidebar-brand-name">Lumigram</span>
+          <img src="images/logo.png" alt="Connectify logo" />
+          <span class="sidebar-brand-name">Connectify</span>
         </a>
         <nav class="sidebar-nav">
           <a href="home.html" class="nav-item ${activePage === "home" ? "active" : ""}">
@@ -462,8 +462,8 @@ function renderAppShell(activePage) {
 
     <header class="mobile-header">
       <a href="home.html" class="mobile-header-brand">
-        <img src="images/logo.png" alt="Lumigram" />
-        <span class="gradient-text">Lumigram</span>
+        <img src="images/logo.png" alt="Connectify" />
+        <span class="gradient-text">Connectify</span>
       </a>
       <div class="mobile-header-actions">
         <button type="button" class="icon-btn" id="mobile-search-btn" aria-label="Search">${ICONS.search}</button>
@@ -580,7 +580,7 @@ document.addEventListener("keydown", (e) => {
 
 function upsertBackendUser(rawUser, setCurrent = false) {
   if (!rawUser) return null;
-  const state = LumigramStore.getState();
+  const state = ConnectifyStore.getState();
   const id = rawUser.id || rawUser._id;
   const idx = state.users.findIndex(
     (u) => u.id === id || (rawUser.username && u.username === rawUser.username)
@@ -615,13 +615,13 @@ function upsertBackendUser(rawUser, setCurrent = false) {
     state.users.push(normalized);
   }
   if (setCurrent) state.currentUserId = id;
-  LumigramStore.saveState(state);
+  ConnectifyStore.saveState(state);
   return normalized;
 }
 
 async function syncBackendData() {
   if (!API_CONFIG.USE_BACKEND) return;
-  const token = localStorage.getItem("lumigram_token");
+  const token = localStorage.getItem("connectify_token");
   if (!token) {
     window.location.href = "login.html";
     return;
@@ -639,7 +639,7 @@ async function syncBackendData() {
       upsertBackendUser(meRes.user, true);
     }
 
-    const state = LumigramStore.getState();
+    const state = ConnectifyStore.getState();
 
     if (usersRes && Array.isArray(usersRes.users)) {
       usersRes.users.forEach((u) => upsertBackendUser(u, false));
@@ -688,15 +688,15 @@ async function syncBackendData() {
       });
     }
 
-    LumigramStore.saveState(LumigramStore.getState());
-    const latest = LumigramStore.getState();
+    ConnectifyStore.saveState(ConnectifyStore.getState());
+    const latest = ConnectifyStore.getState();
     latest.posts = state.posts;
     latest.notifications = state.notifications;
-    LumigramStore.saveState(latest);
+    ConnectifyStore.saveState(latest);
   } catch (err) {
     console.warn("Backend sync error:", err.message);
     if (String(err.message).toLowerCase().includes("authorized")) {
-      localStorage.removeItem("lumigram_token");
+      localStorage.removeItem("connectify_token");
       window.location.href = "login.html";
     }
   }

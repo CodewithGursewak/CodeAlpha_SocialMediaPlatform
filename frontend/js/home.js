@@ -1,15 +1,15 @@
-/**
- * Lumigram — Home Feed, Stories & Suggested Users
+﻿/**
+ * Connectify â€” Home Feed, Stories & Suggested Users
  */
 
 function renderStories() {
   const list = document.getElementById("stories-list");
   if (!list) return;
 
-  const state = LumigramStore.getState();
+  const state = ConnectifyStore.getState();
   list.innerHTML = state.stories
     .map((story) => {
-      const user = LumigramStore.getUserById(story.userId);
+      const user = ConnectifyStore.getUserById(story.userId);
       if (!user) return "";
       return `
         <button type="button" class="story-item" data-story-id="${story.id}">
@@ -28,15 +28,15 @@ function renderStories() {
 }
 
 function openStoryModal(storyId) {
-  const state = LumigramStore.getState();
+  const state = ConnectifyStore.getState();
   const story = state.stories.find((s) => s.id === storyId);
   if (!story) return;
 
   story.viewed = true;
-  LumigramStore.saveState(state);
+  ConnectifyStore.saveState(state);
   renderStories();
 
-  const user = LumigramStore.getUserById(story.userId);
+  const user = ConnectifyStore.getUserById(story.userId);
   const content = document.getElementById("story-modal-content");
   if (!content) return;
 
@@ -64,8 +64,8 @@ function renderFeed() {
   const feedEl = document.getElementById("feed-list");
   if (!feedEl) return;
 
-  const state = LumigramStore.getState();
-  const me = LumigramStore.getCurrentUser();
+  const state = ConnectifyStore.getState();
+  const me = ConnectifyStore.getCurrentUser();
 
   if (state.posts.length === 0) {
     feedEl.innerHTML = `
@@ -79,7 +79,7 @@ function renderFeed() {
 
   feedEl.innerHTML = state.posts
     .map((post) => {
-      const author = LumigramStore.getUserById(post.userId) || me;
+      const author = ConnectifyStore.getUserById(post.userId) || me;
       const liked = post.likes.includes(me.id);
       const bookmarked = (post.bookmarks || []).includes(me.id);
       const previewComments = post.comments.slice(-2);
@@ -151,7 +151,7 @@ function renderFeed() {
             <div class="post-comments-preview">
               ${previewComments
                 .map((c) => {
-                  const commenter = LumigramStore.getUserById(c.userId) || { username: "user" };
+                  const commenter = ConnectifyStore.getUserById(c.userId) || { username: "user" };
                   return `
                     <div class="post-comment-item">
                       <span><a href="profile.html?user=${encodeURIComponent(commenter.username)}" class="post-username">${escapeHtml(commenter.username)}</a> ${escapeHtml(c.text)}</span>
@@ -226,8 +226,8 @@ function renderSuggestions() {
   const listEl = document.getElementById("suggestions-list");
   if (!meContainer || !listEl) return;
 
-  const state = LumigramStore.getState();
-  const me = LumigramStore.getCurrentUser();
+  const state = ConnectifyStore.getState();
+  const me = ConnectifyStore.getCurrentUser();
 
   meContainer.innerHTML = `
     <a href="profile.html" class="current-user-info">

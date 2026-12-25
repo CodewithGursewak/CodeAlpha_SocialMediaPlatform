@@ -1,4 +1,4 @@
-const path = require("path");
+﻿const path = require("path");
 const express = require("express");
 const cors = require("cors");
 const helmet = require("helmet");
@@ -77,7 +77,7 @@ app.use(express.static(path.join(__dirname, "..", "frontend")));
 
 // Health check
 app.get("/api/health", (req, res) => {
-  res.json({ status: "ok", service: "lumigram-backend" });
+  res.json({ status: "ok", service: "connectify-backend" });
 });
 
 // API routes
@@ -98,5 +98,5 @@ app.use(errorHandler);
 const PORT = process.env.PORT || 5001;
 
 app.listen(PORT, () => {
-  console.log(`Lumigram API server running at http://localhost:${PORT}`);
+  console.log(`Connectify API server running at http://localhost:${PORT}`);
 });

@@ -1,12 +1,12 @@
-/**
- * Lumigram — Notifications Page
+﻿/**
+ * Connectify â€” Notifications Page
  */
 
 function renderNotificationsPage() {
   const listEl = document.getElementById("notifications-list");
   if (!listEl) return;
 
-  const state = LumigramStore.getState();
+  const state = ConnectifyStore.getState();
   const markAllBtn = document.getElementById("mark-all-read-btn");
 
   if (state.notifications.length === 0) {
@@ -16,7 +16,7 @@ function renderNotificationsPage() {
 
   listEl.innerHTML = state.notifications
     .map((n) => {
-      const actor = LumigramStore.getUserById(n.actorId) || {
+      const actor = ConnectifyStore.getUserById(n.actorId) || {
         id: n.actorId,
         username: "user",
         avatar: "images/default-profile.png",
@@ -70,7 +70,7 @@ function renderNotificationsPage() {
   if (markAllBtn) {
     markAllBtn.onclick = () => {
       state.notifications.forEach((n) => (n.unread = false));
-      LumigramStore.saveState(state);
+      ConnectifyStore.saveState(state);
       renderAppShell("notifications");
       renderNotificationsPage();
       showToast("All notifications marked as read.", "success");
